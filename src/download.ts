@@ -1,0 +1,97 @@
+import { arcgisFeatureServerDownloader } from '@osm-conflation-engine/cli';
+import { rawFile } from './const.js';
+
+export interface UtahRoad {
+  OBJECTID: number;
+  STATUS: string;
+  CARTOCODE: `${number}`;
+  FULLNAME: string;
+  FROMADDR_L: number;
+  TOADDR_L: number;
+  FROMADDR_R: number;
+  TOADDR_R: number;
+  PARITY_L: null;
+  PARITY_R: null;
+  PREDIR: string;
+  NAME: string;
+  POSTTYPE: string;
+  POSTDIR: string;
+  AN_NAME: string;
+  AN_POSTDIR: string;
+  A1_PREDIR: string;
+  A1_NAME: string;
+  A1_POSTTYPE: string;
+  A1_POSTDIR: string;
+  A2_PREDIR: string;
+  A2_NAME: string;
+  A2_POSTTYPE: string;
+  A2_POSTDIR: string;
+  QUADRANT_L: string;
+  QUADRANT_R: string;
+  STATE_L: string;
+  STATE_R: string;
+  COUNTY_L: `${number}`;
+  COUNTY_R: `${number}`;
+  ADDRSYS_L: string;
+  ADDRSYS_R: string;
+  POSTCOMM_L: string;
+  POSTCOMM_R: string;
+  ZIPCODE_L: `${number}`;
+  ZIPCODE_R: `${number}`;
+  INCMUNI_L: string;
+  INCMUNI_R: string;
+  UNINCCOM_L: string;
+  UNINCCOM_R: string;
+  NBRHDCOM_L: null;
+  NBRHDCOM_R: null;
+  ER_CAD_ZONES: null;
+  ESN_L: null;
+  ESN_R: null;
+  MSAGCOMM_L: null;
+  MSAGCOMM_R: null;
+  ONEWAY: `${number}`;
+  VERT_LEVEL: `${number}`;
+  SPEED_LMT: number;
+  ACCESSCODE: string;
+  DOT_HWYNAM: string;
+  DOT_RTNAME: string;
+  DOT_RTPART: string;
+  DOT_F_MILE: null;
+  DOT_T_MILE: null;
+  DOT_FCLASS: null;
+  DOT_SRFTYP: string;
+  DOT_CLASS: null;
+  DOT_OWN_L: string;
+  DOT_OWN_R: string;
+  DOT_AADT: null;
+  DOT_AADTYR: string;
+  DOT_THRULANES: null;
+  BIKE_L: string;
+  BIKE_R: string;
+  BIKE_PLN_L: string;
+  BIKE_PLN_R: string;
+  BIKE_REGPR: null;
+  BIKE_NOTES: string;
+  UNIQUE_ID: string;
+  LOCAL_UID: string;
+  UTAHRD_UID: string;
+  SOURCE: string;
+  UPDATED: null;
+  EFFECTIVE: null;
+  EXPIRE: null;
+  CREATED: string;
+  CREATOR: string;
+  EDITOR: string;
+  CUSTOMTAGS: string;
+  GlobalID: string;
+  TDMNET_L: null;
+  TDMNET_R: null;
+  PED_L: null;
+  PED_R: null;
+}
+
+await arcgisFeatureServerDownloader(
+  'https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0',
+  rawFile,
+  { 'User-Agent': 'https://github.com/k-yle/missing-streets-utah' },
+);
