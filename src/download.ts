@@ -1,3 +1,5 @@
+import { promises as fs } from 'node:fs';
+import { dirname } from 'node:path';
 import { arcgisFeatureServerDownloader } from '@osm-conflation-engine/cli';
 import { rawFile } from './const.js';
 
@@ -90,6 +92,7 @@ export interface UtahRoad {
   PED_R: null;
 }
 
+await fs.mkdir(dirname(rawFile), { recursive: true });
 await arcgisFeatureServerDownloader(
   'https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0',
   rawFile,
