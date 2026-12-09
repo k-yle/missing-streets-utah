@@ -28,7 +28,8 @@ const config: Config = {
     // TODO: there is no entry for Utah on the Contributors wiki page
     license_waiver_url:
       'https://arcgis.com/home/item.html?id=478fbef62481427f95a3510a4707b24a',
-    // image: 'https://upload.wikimedia.org/wikipedia/commons/6/60/Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg',
+    image_url:
+      'https://upload.wikimedia.org/wikipedia/commons/6/60/Forrest_Gump_Point_Monument_Valley_November_2018_001.jpg',
   },
   source_data: {
     type: 'file',
